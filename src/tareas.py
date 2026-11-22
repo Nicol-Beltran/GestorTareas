@@ -21,3 +21,11 @@ def agregar(titulo):
 
 def listar():
     return cargar()
+
+
+def completar(id_tarea):
+    tareas = cargar()
+    for t in tareas:
+        if t["id"] == id_tarea:
+            t["hecha"] = True
+    guardar(tareas)
