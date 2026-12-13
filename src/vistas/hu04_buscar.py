@@ -1,6 +1,6 @@
 """Buscar (HU-04): encontrar tareas por texto."""
 import tareas
-from base import escape, etiqueta_categoria, insignia
+from base import escape, marcas
 
 TITULO = "Buscar"
 RUTA = "/buscar"
@@ -14,8 +14,7 @@ def contenido(consulta):
         encontradas = tareas.buscar(texto)
         for t in encontradas:
             clase = " class='hecha'" if t["hecha"] else ""
-            resultados += (f"<li{clase}><span>{escape(t['titulo'])} "
-                           f"{insignia(tareas.prioridad_de(t))}{etiqueta_categoria(tareas.categoria_de(t))}</span></li>")
+            resultados += f"<li{clase}><span>{escape(t['titulo'])} {marcas(t)}</span></li>"
         if not encontradas:
             resultados = "<li class='vacio'>Sin coincidencias</li>"
     return f"""

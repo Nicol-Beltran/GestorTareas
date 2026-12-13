@@ -2,20 +2,11 @@
 from urllib.parse import urlencode
 
 import tareas
-from base import escape, etiqueta_categoria, insignia
+from base import escape, marcas, opciones
 
 TITULO = "Inicio"
 RUTA = "/"
 ORDEN = 0  # posición en el menú
-
-
-def opciones(valores, elegido, vacio=None):
-    """Genera las <option> de un desplegable."""
-    html = f"<option value=''>{vacio}</option>" if vacio else ""
-    for valor in valores:
-        marca = " selected" if valor == elegido else ""
-        html += f"<option value='{escape(valor)}'{marca}>{escape(valor)}</option>"
-    return html
 
 
 def contenido(consulta):
@@ -27,8 +18,7 @@ def contenido(consulta):
 
     filas = ""
     for t in tareas.filtrar(estado, prioridad, categoria, orden):
-        marcas = insignia(tareas.prioridad_de(t)) + etiqueta_categoria(tareas.categoria_de(t))
-        titulo = f"<a href='/detalle?id={t['id']}'>{escape(t['titulo'])}</a> {marcas}"
+        titulo = f"<a href='/detalle?id={t['id']}'>{escape(t['titulo'])}</a> {marcas(t)}"
         nota = tareas.nota_de(t)
         if nota:
             titulo += f"<div class='nota'>{escape(nota[:80])}</div>"
@@ -48,17 +38,17 @@ def contenido(consulta):
     <form class="nueva doble" method="post" action="{RUTA}">
       <input type="hidden" name="accion" value="agregar">
       <input name="titulo" placeholder="Nueva tarea" required>
-      <select name="prioridad">{opciones(tareas.PRIORIDADES, "media")}</select>
+      <select name="prioridad">{opciones(tareas.PRIORIDADES, tareas.PRIORIDAD_POR_DEFECTO)}</select>
       <input name="categoria" placeholder="Categoría (opcional)" list="cats">
       <datalist id="cats">{opciones(tareas.categorias(), "")}</datalist>
       <button>Agregar</button>
     </form>
 
     <form class="filtros" method="get" action="{RUTA}">
-      <select name="estado">{opciones(["todas", "pendientes", "hechas"], estado)}</select>
+      <select name="estado">{opciones(tareas.ESTADOS, estado)}</select>
       <select name="prioridad">{opciones(tareas.PRIORIDADES, prioridad, "Toda prioridad")}</select>
       <select name="categoria">{opciones(tareas.categorias(), categoria, "Toda categoría")}</select>
-      <select name="orden">{opciones(["id", "prioridad", "titulo", "estado"], orden)}</select>
+      <select name="orden">{opciones(tareas.ORDENES, orden)}</select>
       <button>Filtrar</button>
     </form>
     <ul>{filas or "<li class='vacio'>No hay tareas para mostrar</li>"}</ul>"""
@@ -67,9 +57,7 @@ def contenido(consulta):
 def accion(datos):
     if datos.get("accion") == "agregar":
         titulo = datos.get("titulo", "").strip()
-        prioridad = datos.get("prioridad", "media")
-        if prioridad not in tareas.PRIORIDADES:
-            prioridad = "media"
+        prioridad = tareas.normalizar_prioridad(datos.get("prioridad"))
         if titulo:
             tareas.agregar(titulo, prioridad, datos.get("categoria", ""))
     elif datos.get("accion") == "completar":

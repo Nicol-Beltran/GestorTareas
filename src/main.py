@@ -15,17 +15,77 @@ import sys
 import tareas
 
 
+def formatear(tarea):
+    """Una línea de texto por tarea: [x] 1. Título (prioridad) #categoría"""
+    marca = "x" if tarea["hecha"] else " "
+    categoria = tareas.categoria_de(tarea)
+    etiqueta = f" #{categoria}" if categoria else ""
+    return f"[{marca}] {tarea['id']}. {tarea['titulo']} ({tareas.prioridad_de(tarea)}){etiqueta}"
+
+
 def mostrar(lista):
     if not lista:
         print("(sin tareas)")
     for t in lista:
-        marca = "x" if t["hecha"] else " "
-        categoria = f" #{tareas.categoria_de(t)}" if tareas.categoria_de(t) else ""
-        print(f"[{marca}] {t['id']}. {t['titulo']} ({tareas.prioridad_de(t)}){categoria}")
+        print(formatear(t))
 
 
 def resultado(ok, mensaje_ok):
     print(mensaje_ok if ok else "No existe una tarea con ese id.")
+
+
+# ---------- Un manejador por comando ----------
+
+def cmd_agregar(resto):
+    prioridad = tareas.PRIORIDAD_POR_DEFECTO
+    if len(resto) > 1 and resto[-1] in tareas.PRIORIDADES:
+        prioridad = resto.pop()
+    tareas.agregar(" ".join(resto), prioridad)
+    mostrar(tareas.listar())
+
+
+def cmd_prioridad(resto):
+    if resto[1] not in tareas.PRIORIDADES:
+        print(f"La prioridad debe ser {', '.join(tareas.PRIORIDADES[:-1])} "
+              f"o {tareas.PRIORIDADES[-1]}.")
+    else:
+        resultado(tareas.cambiar_prioridad(int(resto[0]), resto[1]),
+                  "Prioridad actualizada.")
+
+
+def cmd_resumen(resto):
+    r = tareas.resumen()
+    print(f"Total: {r['total']} | Hechas: {r['hechas']} | "
+          f"Pendientes: {r['pendientes']} | Progreso: {r['porcentaje']}%")
+    print("Por prioridad:", r["por_prioridad"])
+
+
+def con_texto(resto):
+    return bool(resto)
+
+
+def con_id(resto):
+    return bool(resto) and resto[0].isdigit()
+
+
+def con_id_y_valor(resto):
+    return len(resto) == 2 and resto[0].isdigit()
+
+
+def siempre(resto):
+    return True
+
+
+# comando -> (validación de los argumentos, acción)
+COMANDOS = {
+    "agregar": (con_texto, cmd_agregar),
+    "completar": (con_id, lambda r: resultado(tareas.completar(int(r[0])), "Tarea completada.")),
+    "eliminar": (con_id, lambda r: resultado(tareas.eliminar(int(r[0])), "Tarea eliminada.")),
+    "prioridad": (con_id_y_valor, cmd_prioridad),
+    "buscar": (con_texto, lambda r: mostrar(tareas.buscar(" ".join(r)))),
+    "pendientes": (siempre, lambda r: mostrar(tareas.pendientes())),
+    "resumen": (siempre, cmd_resumen),
+}
 
 
 def main(args):
@@ -34,31 +94,9 @@ def main(args):
         return
 
     comando, resto = args[0], args[1:]
-    if comando == "agregar" and resto:
-        prioridad = "media"
-        if len(resto) > 1 and resto[-1] in tareas.PRIORIDADES:
-            prioridad = resto.pop()
-        tareas.agregar(" ".join(resto), prioridad)
-        mostrar(tareas.listar())
-    elif comando == "completar" and resto and resto[0].isdigit():
-        resultado(tareas.completar(int(resto[0])), "Tarea completada.")
-    elif comando == "eliminar" and resto and resto[0].isdigit():
-        resultado(tareas.eliminar(int(resto[0])), "Tarea eliminada.")
-    elif comando == "prioridad" and len(resto) == 2 and resto[0].isdigit():
-        if resto[1] not in tareas.PRIORIDADES:
-            print("La prioridad debe ser alta, media o baja.")
-        else:
-            resultado(tareas.cambiar_prioridad(int(resto[0]), resto[1]),
-                      "Prioridad actualizada.")
-    elif comando == "buscar" and resto:
-        mostrar(tareas.buscar(" ".join(resto)))
-    elif comando == "pendientes":
-        mostrar(tareas.pendientes())
-    elif comando == "resumen":
-        r = tareas.resumen()
-        print(f"Total: {r['total']} | Hechas: {r['hechas']} | "
-              f"Pendientes: {r['pendientes']} | Progreso: {r['porcentaje']}%")
-        print("Por prioridad:", r["por_prioridad"])
+    valida, accion = COMANDOS.get(comando, (None, None))
+    if valida and valida(resto):
+        accion(resto)
     else:
         print(__doc__)
 

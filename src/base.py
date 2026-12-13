@@ -1,6 +1,8 @@
 """Diseño común de todas las páginas: estilos y menú de navegación."""
 from html import escape  # noqa: F401  (las vistas lo importan desde aquí)
 
+import tareas
+
 ESTILO = """
   body { font-family: 'Segoe UI', sans-serif; background: #eef2f7; margin: 0; }
   nav { background: #2d3748; display: flex; flex-wrap: wrap; padding: 0 1em; }
@@ -87,6 +89,15 @@ def aviso_pendiente(historia, rama, que_hacer):
     )
 
 
+def opciones(valores, elegido, vacio=None):
+    """Genera las <option> de un desplegable."""
+    html = f"<option value=''>{vacio}</option>" if vacio else ""
+    for valor in valores:
+        marca = " selected" if valor == elegido else ""
+        html += f"<option value='{escape(valor)}'{marca}>{escape(valor)}</option>"
+    return html
+
+
 def insignia(prioridad):
     """Etiqueta de color con la prioridad de una tarea."""
     return f"<span class='etiqueta {prioridad}'>{prioridad}</span>"
@@ -95,6 +106,11 @@ def insignia(prioridad):
 def etiqueta_categoria(categoria):
     """Etiqueta gris con la categoría (vacía si la tarea no tiene)."""
     return f"<span class='etiqueta cat'>{escape(categoria)}</span>" if categoria else ""
+
+
+def marcas(tarea):
+    """Etiquetas de prioridad y categoría que acompañan al título de una tarea."""
+    return insignia(tareas.prioridad_de(tarea)) + etiqueta_categoria(tareas.categoria_de(tarea))
 
 
 def barra(valor, total, color=""):

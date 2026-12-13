@@ -1,7 +1,6 @@
 """Detalle de una tarea: ver y editar su categoría y su nota."""
 import tareas
-from base import escape, insignia
-from vistas.inicio import opciones
+from base import escape, insignia, opciones
 
 TITULO = "Detalle"
 RUTA = "/detalle"
