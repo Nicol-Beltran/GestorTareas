@@ -1,0 +1,856 @@
+{
+ "cli": [
+  {
+   "args": [],
+   "salida": "(sin tareas)\n"
+  },
+  {
+   "args": [
+    "agregar",
+    "Comprar",
+    "leche",
+    "alta"
+   ],
+   "salida": "[ ] 1. Comprar leche (alta)\n"
+  },
+  {
+   "args": [
+    "agregar",
+    "Estudiar",
+    "git"
+   ],
+   "salida": "[ ] 1. Comprar leche (alta)\n[ ] 2. Estudiar git (media)\n"
+  },
+  {
+   "args": [
+    "agregar",
+    "baja"
+   ],
+   "salida": "[ ] 1. Comprar leche (alta)\n[ ] 2. Estudiar git (media)\n[ ] 3. baja (media)\n"
+  },
+  {
+   "args": [
+    "agregar"
+   ],
+   "salida": "Línea de comandos del gestor de tareas.\n\nUso:\n  python src/main.py                      lista todas las tareas\n  python src/main.py agregar \"texto\" [alta|media|baja]\n  python src/main.py completar <id>\n  python src/main.py eliminar <id>\n  python src/main.py prioridad <id> <alta|media|baja>\n  python src/main.py buscar <texto>\n  python src/main.py pendientes\n  python src/main.py resumen\n\n"
+  },
+  {
+   "args": [
+    "completar",
+    "1"
+   ],
+   "salida": "Tarea completada.\n"
+  },
+  {
+   "args": [
+    "completar",
+    "99"
+   ],
+   "salida": "No existe una tarea con ese id.\n"
+  },
+  {
+   "args": [
+    "completar",
+    "x"
+   ],
+   "salida": "Línea de comandos del gestor de tareas.\n\nUso:\n  python src/main.py                      lista todas las tareas\n  python src/main.py agregar \"texto\" [alta|media|baja]\n  python src/main.py completar <id>\n  python src/main.py eliminar <id>\n  python src/main.py prioridad <id> <alta|media|baja>\n  python src/main.py buscar <texto>\n  python src/main.py pendientes\n  python src/main.py resumen\n\n"
+  },
+  {
+   "args": [
+    "eliminar",
+    "3"
+   ],
+   "salida": "Tarea eliminada.\n"
+  },
+  {
+   "args": [
+    "eliminar",
+    "3"
+   ],
+   "salida": "No existe una tarea con ese id.\n"
+  },
+  {
+   "args": [
+    "prioridad",
+    "2",
+    "baja"
+   ],
+   "salida": "Prioridad actualizada.\n"
+  },
+  {
+   "args": [
+    "prioridad",
+    "2",
+    "urgente"
+   ],
+   "salida": "La prioridad debe ser alta, media o baja.\n"
+  },
+  {
+   "args": [
+    "prioridad",
+    "9",
+    "alta"
+   ],
+   "salida": "No existe una tarea con ese id.\n"
+  },
+  {
+   "args": [
+    "prioridad",
+    "2"
+   ],
+   "salida": "Línea de comandos del gestor de tareas.\n\nUso:\n  python src/main.py                      lista todas las tareas\n  python src/main.py agregar \"texto\" [alta|media|baja]\n  python src/main.py completar <id>\n  python src/main.py eliminar <id>\n  python src/main.py prioridad <id> <alta|media|baja>\n  python src/main.py buscar <texto>\n  python src/main.py pendientes\n  python src/main.py resumen\n\n"
+  },
+  {
+   "args": [
+    "buscar",
+    "LECHE"
+   ],
+   "salida": "[x] 1. Comprar leche (alta)\n"
+  },
+  {
+   "args": [
+    "buscar",
+    "zzz"
+   ],
+   "salida": "(sin tareas)\n"
+  },
+  {
+   "args": [
+    "buscar"
+   ],
+   "salida": "Línea de comandos del gestor de tareas.\n\nUso:\n  python src/main.py                      lista todas las tareas\n  python src/main.py agregar \"texto\" [alta|media|baja]\n  python src/main.py completar <id>\n  python src/main.py eliminar <id>\n  python src/main.py prioridad <id> <alta|media|baja>\n  python src/main.py buscar <texto>\n  python src/main.py pendientes\n  python src/main.py resumen\n\n"
+  },
+  {
+   "args": [
+    "pendientes"
+   ],
+   "salida": "[ ] 2. Estudiar git (baja)\n"
+  },
+  {
+   "args": [
+    "resumen"
+   ],
+   "salida": "Total: 2 | Hechas: 1 | Pendientes: 1 | Progreso: 50%\nPor prioridad: {'alta': 1, 'media': 0, 'baja': 1}\n"
+  },
+  {
+   "args": [
+    "desconocido"
+   ],
+   "salida": "Línea de comandos del gestor de tareas.\n\nUso:\n  python src/main.py                      lista todas las tareas\n  python src/main.py agregar \"texto\" [alta|media|baja]\n  python src/main.py completar <id>\n  python src/main.py eliminar <id>\n  python src/main.py prioridad <id> <alta|media|baja>\n  python src/main.py buscar <texto>\n  python src/main.py pendientes\n  python src/main.py resumen\n\n"
+  },
+  {
+   "args": [],
+   "salida": "[x] 1. Comprar leche (alta)\n[ ] 2. Estudiar git (baja)\n"
+  },
+  {
+   "json_final": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": true,
+     "prioridad": "alta",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": false,
+     "prioridad": "baja",
+     "categoria": "",
+     "nota": ""
+    }
+   ]
+  }
+ ],
+ "vistas": [
+  {
+   "get": "inicio",
+   "consulta": {},
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas' selected>todas</option><option value='pendientes'>pendientes</option><option value='hechas'>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta'>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></select>\n      <select name=\"orden\"><option value='id' selected>id</option><option value='prioridad'>prioridad</option><option value='titulo'>titulo</option><option value='estado'>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li><span><a href='/detalle?id=1'>Comprar leche</a> <span class='etiqueta alta'>alta</span><span class='etiqueta cat'>Casa</span><div class='nota'>Ir al mercado</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='1'><input type='hidden' name='volver' value=''><button>Completar</button></form></li><li class='hecha'><span><a href='/detalle?id=2'>Estudiar git</a> <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span><span class='ok'>✔</span></li><li><span><a href='/detalle?id=3'>Leer &lt;libro&gt; &amp; notas</a> <span class='etiqueta media'>media</span><div class='nota'>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='3'><input type='hidden' name='volver' value=''><button>Completar</button></form></li><li><span><a href='/detalle?id=4'>Pagar recibos</a> <span class='etiqueta media'>media</span></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='4'><input type='hidden' name='volver' value=''><button>Completar</button></form></li></ul>"
+  },
+  {
+   "get": "inicio",
+   "consulta": {
+    "estado": "pendientes"
+   },
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas'>todas</option><option value='pendientes' selected>pendientes</option><option value='hechas'>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta'>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></select>\n      <select name=\"orden\"><option value='id' selected>id</option><option value='prioridad'>prioridad</option><option value='titulo'>titulo</option><option value='estado'>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li><span><a href='/detalle?id=1'>Comprar leche</a> <span class='etiqueta alta'>alta</span><span class='etiqueta cat'>Casa</span><div class='nota'>Ir al mercado</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='1'><input type='hidden' name='volver' value='estado=pendientes'><button>Completar</button></form></li><li><span><a href='/detalle?id=3'>Leer &lt;libro&gt; &amp; notas</a> <span class='etiqueta media'>media</span><div class='nota'>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='3'><input type='hidden' name='volver' value='estado=pendientes'><button>Completar</button></form></li><li><span><a href='/detalle?id=4'>Pagar recibos</a> <span class='etiqueta media'>media</span></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='4'><input type='hidden' name='volver' value='estado=pendientes'><button>Completar</button></form></li></ul>"
+  },
+  {
+   "get": "inicio",
+   "consulta": {
+    "estado": "hechas",
+    "orden": "titulo"
+   },
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas'>todas</option><option value='pendientes'>pendientes</option><option value='hechas' selected>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta'>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></select>\n      <select name=\"orden\"><option value='id'>id</option><option value='prioridad'>prioridad</option><option value='titulo' selected>titulo</option><option value='estado'>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li class='hecha'><span><a href='/detalle?id=2'>Estudiar git</a> <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span><span class='ok'>✔</span></li></ul>"
+  },
+  {
+   "get": "inicio",
+   "consulta": {
+    "prioridad": "alta",
+    "categoria": "Casa",
+    "orden": "prioridad"
+   },
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas' selected>todas</option><option value='pendientes'>pendientes</option><option value='hechas'>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta' selected>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa' selected>Casa</option><option value='Estudio'>Estudio</option></select>\n      <select name=\"orden\"><option value='id'>id</option><option value='prioridad' selected>prioridad</option><option value='titulo'>titulo</option><option value='estado'>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li><span><a href='/detalle?id=1'>Comprar leche</a> <span class='etiqueta alta'>alta</span><span class='etiqueta cat'>Casa</span><div class='nota'>Ir al mercado</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='1'><input type='hidden' name='volver' value='prioridad=alta&amp;categoria=Casa&amp;orden=prioridad'><button>Completar</button></form></li></ul>"
+  },
+  {
+   "get": "inicio",
+   "consulta": {
+    "orden": "estado"
+   },
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas' selected>todas</option><option value='pendientes'>pendientes</option><option value='hechas'>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta'>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></select>\n      <select name=\"orden\"><option value='id'>id</option><option value='prioridad'>prioridad</option><option value='titulo'>titulo</option><option value='estado' selected>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li><span><a href='/detalle?id=1'>Comprar leche</a> <span class='etiqueta alta'>alta</span><span class='etiqueta cat'>Casa</span><div class='nota'>Ir al mercado</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='1'><input type='hidden' name='volver' value='orden=estado'><button>Completar</button></form></li><li><span><a href='/detalle?id=3'>Leer &lt;libro&gt; &amp; notas</a> <span class='etiqueta media'>media</span><div class='nota'>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='3'><input type='hidden' name='volver' value='orden=estado'><button>Completar</button></form></li><li><span><a href='/detalle?id=4'>Pagar recibos</a> <span class='etiqueta media'>media</span></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='4'><input type='hidden' name='volver' value='orden=estado'><button>Completar</button></form></li><li class='hecha'><span><a href='/detalle?id=2'>Estudiar git</a> <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span><span class='ok'>✔</span></li></ul>"
+  },
+  {
+   "get": "hu02_eliminar",
+   "consulta": {},
+   "html": "<ul><li><span>Comprar leche</span><form method='post' action='/eliminar'><input type='hidden' name='id' value='1'><button class='rojo'>Eliminar</button></form></li><li><span>Estudiar git</span><form method='post' action='/eliminar'><input type='hidden' name='id' value='2'><button class='rojo'>Eliminar</button></form></li><li><span>Leer &lt;libro&gt; &amp; notas</span><form method='post' action='/eliminar'><input type='hidden' name='id' value='3'><button class='rojo'>Eliminar</button></form></li><li><span>Pagar recibos</span><form method='post' action='/eliminar'><input type='hidden' name='id' value='4'><button class='rojo'>Eliminar</button></form></li></ul>"
+  },
+  {
+   "get": "hu03_prioridad",
+   "consulta": {},
+   "html": "<ul><li><span>Comprar leche <span class='etiqueta alta'>alta</span><span class='etiqueta cat'>Casa</span></span><form class='acciones' method='post' action='/prioridad'><input type='hidden' name='id' value='1'><select name='prioridad'><option value='alta' selected>alta</option><option value='media'>media</option><option value='baja'>baja</option></select><button>Guardar</button></form></li><li><span>Estudiar git <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span><form class='acciones' method='post' action='/prioridad'><input type='hidden' name='id' value='2'><select name='prioridad'><option value='alta'>alta</option><option value='media'>media</option><option value='baja' selected>baja</option></select><button>Guardar</button></form></li><li><span>Leer &lt;libro&gt; &amp; notas <span class='etiqueta media'>media</span></span><form class='acciones' method='post' action='/prioridad'><input type='hidden' name='id' value='3'><select name='prioridad'><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select><button>Guardar</button></form></li><li><span>Pagar recibos <span class='etiqueta media'>media</span></span><form class='acciones' method='post' action='/prioridad'><input type='hidden' name='id' value='4'><select name='prioridad'><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select><button>Guardar</button></form></li></ul>"
+  },
+  {
+   "get": "hu04_buscar",
+   "consulta": {},
+   "html": "\n    <form class=\"nueva\" method=\"get\" action=\"/buscar\">\n      <input name=\"q\" placeholder=\"Texto a buscar\" value=\"\" required>\n      <button>Buscar</button>\n    </form>\n    <ul></ul>"
+  },
+  {
+   "get": "hu04_buscar",
+   "consulta": {
+    "q": "  leche "
+   },
+   "html": "\n    <form class=\"nueva\" method=\"get\" action=\"/buscar\">\n      <input name=\"q\" placeholder=\"Texto a buscar\" value=\"leche\" required>\n      <button>Buscar</button>\n    </form>\n    <ul><li><span>Comprar leche <span class='etiqueta alta'>alta</span><span class='etiqueta cat'>Casa</span></span></li></ul>"
+  },
+  {
+   "get": "hu04_buscar",
+   "consulta": {
+    "q": "zzz"
+   },
+   "html": "\n    <form class=\"nueva\" method=\"get\" action=\"/buscar\">\n      <input name=\"q\" placeholder=\"Texto a buscar\" value=\"zzz\" required>\n      <button>Buscar</button>\n    </form>\n    <ul><li class='vacio'>Sin coincidencias</li></ul>"
+  },
+  {
+   "get": "hu04_buscar",
+   "consulta": {
+    "q": "GIT"
+   },
+   "html": "\n    <form class=\"nueva\" method=\"get\" action=\"/buscar\">\n      <input name=\"q\" placeholder=\"Texto a buscar\" value=\"GIT\" required>\n      <button>Buscar</button>\n    </form>\n    <ul><li class='hecha'><span>Estudiar git <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span></li></ul>"
+  },
+  {
+   "get": "hu05_pendientes",
+   "consulta": {},
+   "html": "<ul><li><span>Comprar leche <span class='etiqueta alta'>alta</span><span class='etiqueta cat'>Casa</span></span></li><li><span>Leer &lt;libro&gt; &amp; notas <span class='etiqueta media'>media</span></span></li><li><span>Pagar recibos <span class='etiqueta media'>media</span></span></li></ul>"
+  },
+  {
+   "get": "resumen",
+   "consulta": {},
+   "html": "\n    <div class=\"stats\">\n      <div class=\"stat\"><b>4</b>Total</div>\n      <div class=\"stat\"><b>1</b>Hechas</div>\n      <div class=\"stat\"><b>3</b>Pendientes</div>\n    </div>\n    <h2>Progreso: 25%</h2>\n    <div class='barra'><div style='width:25%'></div></div>\n    <h2>Por prioridad</h2><div class='fila-barra'><span>Alta</span><div class='barra'><div style='width:25%;background:#e53e3e'></div></div><span>1</span></div><div class='fila-barra'><span>Media</span><div class='barra'><div style='width:50%;background:#dd6b20'></div></div><span>2</span></div><div class='fila-barra'><span>Baja</span><div class='barra'><div style='width:25%;background:#38a169'></div></div><span>1</span></div>\n    <h2>Por categoría</h2><div class='fila-barra'><span>Casa</span><div class='barra'><div style='width:25%;background:#718096'></div></div><span>1</span></div><div class='fila-barra'><span>Estudio</span><div class='barra'><div style='width:25%;background:#718096'></div></div><span>1</span></div><div class='fila-barra'><span>Sin categoría</span><div class='barra'><div style='width:50%;background:#718096'></div></div><span>2</span></div>"
+  },
+  {
+   "get": "detalle",
+   "consulta": {
+    "id": "1"
+   },
+   "html": "\n    <h2>Comprar leche <span class='etiqueta alta'>alta</span></h2>\n    <p>Estado: <b>Pendiente</b></p>\n    <form method=\"post\" action=\"/detalle\">\n      <input type=\"hidden\" name=\"id\" value=\"1\">\n      <label>Categoría</label>\n      <input name=\"categoria\" value=\"Casa\"\n             list=\"cats\" style=\"width:100%;box-sizing:border-box;padding:.6em\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option></datalist>\n      <label>Nota</label>\n      <textarea name=\"nota\" rows=\"4\">Ir al mercado</textarea>\n      <br><br><button>Guardar cambios</button>\n    </form>\n    <a class=\"volver\" href=\"/\">← Volver a las tareas</a>"
+  },
+  {
+   "get": "detalle",
+   "consulta": {
+    "id": "99"
+   },
+   "html": "<p class='vacio'>La tarea no existe.</p><a class='volver' href='/'>← Volver</a>"
+  },
+  {
+   "get": "detalle",
+   "consulta": {
+    "id": "abc"
+   },
+   "html": "<p class='vacio'>La tarea no existe.</p><a class='volver' href='/'>← Volver</a>"
+  },
+  {
+   "post": "inicio",
+   "datos": {
+    "accion": "agregar",
+    "titulo": " Nueva <b> ",
+    "prioridad": "urgente",
+    "categoria": " Casa "
+   },
+   "destino": "/",
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "alta",
+     "categoria": "Casa",
+     "nota": "Ir al mercado"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 3,
+     "titulo": "Leer <libro> & notas",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "post": "inicio",
+   "datos": {
+    "accion": "agregar",
+    "titulo": "   "
+   },
+   "destino": "/",
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "alta",
+     "categoria": "Casa",
+     "nota": "Ir al mercado"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 3,
+     "titulo": "Leer <libro> & notas",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "post": "inicio",
+   "datos": {
+    "accion": "completar",
+    "id": "2",
+    "volver": "estado=pendientes"
+   },
+   "destino": "/?estado=pendientes",
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "alta",
+     "categoria": "Casa",
+     "nota": "Ir al mercado"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 3,
+     "titulo": "Leer <libro> & notas",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "post": "hu03_prioridad",
+   "datos": {
+    "id": "1",
+    "prioridad": "baja"
+   },
+   "destino": null,
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "baja",
+     "categoria": "Casa",
+     "nota": "Ir al mercado"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 3,
+     "titulo": "Leer <libro> & notas",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "post": "hu03_prioridad",
+   "datos": {
+    "id": "1",
+    "prioridad": "xx"
+   },
+   "destino": null,
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "baja",
+     "categoria": "Casa",
+     "nota": "Ir al mercado"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 3,
+     "titulo": "Leer <libro> & notas",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "post": "detalle",
+   "datos": {
+    "id": "1",
+    "categoria": " Trabajo ",
+    "nota": " revisar  "
+   },
+   "destino": "/detalle?id=1",
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "baja",
+     "categoria": "Trabajo",
+     "nota": "revisar"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 3,
+     "titulo": "Leer <libro> & notas",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "post": "hu02_eliminar",
+   "datos": {
+    "id": "3"
+   },
+   "destino": null,
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "baja",
+     "categoria": "Trabajo",
+     "nota": "revisar"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "post": "hu04_buscar",
+   "datos": {},
+   "destino": null,
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "baja",
+     "categoria": "Trabajo",
+     "nota": "revisar"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "post": "hu05_pendientes",
+   "datos": {},
+   "destino": null,
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "baja",
+     "categoria": "Trabajo",
+     "nota": "revisar"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "post": "resumen",
+   "datos": {},
+   "destino": null,
+   "json": [
+    {
+     "id": 1,
+     "titulo": "Comprar leche",
+     "hecha": false,
+     "prioridad": "baja",
+     "categoria": "Trabajo",
+     "nota": "revisar"
+    },
+    {
+     "id": 2,
+     "titulo": "Estudiar git",
+     "hecha": true,
+     "prioridad": "baja",
+     "categoria": "Estudio",
+     "nota": ""
+    },
+    {
+     "id": 4,
+     "titulo": "Pagar recibos",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "",
+     "nota": ""
+    },
+    {
+     "id": 5,
+     "titulo": "Nueva <b>",
+     "hecha": false,
+     "prioridad": "media",
+     "categoria": "Casa",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "get": "inicio",
+   "consulta": {},
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas' selected>todas</option><option value='pendientes'>pendientes</option><option value='hechas'>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta'>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></select>\n      <select name=\"orden\"><option value='id' selected>id</option><option value='prioridad'>prioridad</option><option value='titulo'>titulo</option><option value='estado'>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li><span><a href='/detalle?id=1'>Comprar leche</a> <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Trabajo</span><div class='nota'>revisar</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='1'><input type='hidden' name='volver' value=''><button>Completar</button></form></li><li class='hecha'><span><a href='/detalle?id=2'>Estudiar git</a> <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span><span class='ok'>✔</span></li><li><span><a href='/detalle?id=4'>Pagar recibos</a> <span class='etiqueta media'>media</span></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='4'><input type='hidden' name='volver' value=''><button>Completar</button></form></li><li><span><a href='/detalle?id=5'>Nueva &lt;b&gt;</a> <span class='etiqueta media'>media</span><span class='etiqueta cat'>Casa</span></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='5'><input type='hidden' name='volver' value=''><button>Completar</button></form></li></ul>"
+  },
+  {
+   "get": "inicio",
+   "consulta": {
+    "estado": "pendientes"
+   },
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas'>todas</option><option value='pendientes' selected>pendientes</option><option value='hechas'>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta'>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></select>\n      <select name=\"orden\"><option value='id' selected>id</option><option value='prioridad'>prioridad</option><option value='titulo'>titulo</option><option value='estado'>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li><span><a href='/detalle?id=1'>Comprar leche</a> <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Trabajo</span><div class='nota'>revisar</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='1'><input type='hidden' name='volver' value='estado=pendientes'><button>Completar</button></form></li><li><span><a href='/detalle?id=4'>Pagar recibos</a> <span class='etiqueta media'>media</span></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='4'><input type='hidden' name='volver' value='estado=pendientes'><button>Completar</button></form></li><li><span><a href='/detalle?id=5'>Nueva &lt;b&gt;</a> <span class='etiqueta media'>media</span><span class='etiqueta cat'>Casa</span></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='5'><input type='hidden' name='volver' value='estado=pendientes'><button>Completar</button></form></li></ul>"
+  },
+  {
+   "get": "inicio",
+   "consulta": {
+    "estado": "hechas",
+    "orden": "titulo"
+   },
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas'>todas</option><option value='pendientes'>pendientes</option><option value='hechas' selected>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta'>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></select>\n      <select name=\"orden\"><option value='id'>id</option><option value='prioridad'>prioridad</option><option value='titulo' selected>titulo</option><option value='estado'>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li class='hecha'><span><a href='/detalle?id=2'>Estudiar git</a> <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span><span class='ok'>✔</span></li></ul>"
+  },
+  {
+   "get": "inicio",
+   "consulta": {
+    "prioridad": "alta",
+    "categoria": "Casa",
+    "orden": "prioridad"
+   },
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas' selected>todas</option><option value='pendientes'>pendientes</option><option value='hechas'>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta' selected>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa' selected>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></select>\n      <select name=\"orden\"><option value='id'>id</option><option value='prioridad' selected>prioridad</option><option value='titulo'>titulo</option><option value='estado'>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li class='vacio'>No hay tareas para mostrar</li></ul>"
+  },
+  {
+   "get": "inicio",
+   "consulta": {
+    "orden": "estado"
+   },
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas' selected>todas</option><option value='pendientes'>pendientes</option><option value='hechas'>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta'>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></select>\n      <select name=\"orden\"><option value='id'>id</option><option value='prioridad'>prioridad</option><option value='titulo'>titulo</option><option value='estado' selected>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li><span><a href='/detalle?id=1'>Comprar leche</a> <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Trabajo</span><div class='nota'>revisar</div></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='1'><input type='hidden' name='volver' value='orden=estado'><button>Completar</button></form></li><li><span><a href='/detalle?id=4'>Pagar recibos</a> <span class='etiqueta media'>media</span></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='4'><input type='hidden' name='volver' value='orden=estado'><button>Completar</button></form></li><li><span><a href='/detalle?id=5'>Nueva &lt;b&gt;</a> <span class='etiqueta media'>media</span><span class='etiqueta cat'>Casa</span></span><form method='post' action='/'><input type='hidden' name='accion' value='completar'><input type='hidden' name='id' value='5'><input type='hidden' name='volver' value='orden=estado'><button>Completar</button></form></li><li class='hecha'><span><a href='/detalle?id=2'>Estudiar git</a> <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span><span class='ok'>✔</span></li></ul>"
+  },
+  {
+   "get": "hu02_eliminar",
+   "consulta": {},
+   "html": "<ul><li><span>Comprar leche</span><form method='post' action='/eliminar'><input type='hidden' name='id' value='1'><button class='rojo'>Eliminar</button></form></li><li><span>Estudiar git</span><form method='post' action='/eliminar'><input type='hidden' name='id' value='2'><button class='rojo'>Eliminar</button></form></li><li><span>Pagar recibos</span><form method='post' action='/eliminar'><input type='hidden' name='id' value='4'><button class='rojo'>Eliminar</button></form></li><li><span>Nueva &lt;b&gt;</span><form method='post' action='/eliminar'><input type='hidden' name='id' value='5'><button class='rojo'>Eliminar</button></form></li></ul>"
+  },
+  {
+   "get": "hu03_prioridad",
+   "consulta": {},
+   "html": "<ul><li><span>Comprar leche <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Trabajo</span></span><form class='acciones' method='post' action='/prioridad'><input type='hidden' name='id' value='1'><select name='prioridad'><option value='alta'>alta</option><option value='media'>media</option><option value='baja' selected>baja</option></select><button>Guardar</button></form></li><li><span>Estudiar git <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span><form class='acciones' method='post' action='/prioridad'><input type='hidden' name='id' value='2'><select name='prioridad'><option value='alta'>alta</option><option value='media'>media</option><option value='baja' selected>baja</option></select><button>Guardar</button></form></li><li><span>Pagar recibos <span class='etiqueta media'>media</span></span><form class='acciones' method='post' action='/prioridad'><input type='hidden' name='id' value='4'><select name='prioridad'><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select><button>Guardar</button></form></li><li><span>Nueva &lt;b&gt; <span class='etiqueta media'>media</span><span class='etiqueta cat'>Casa</span></span><form class='acciones' method='post' action='/prioridad'><input type='hidden' name='id' value='5'><select name='prioridad'><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select><button>Guardar</button></form></li></ul>"
+  },
+  {
+   "get": "hu04_buscar",
+   "consulta": {},
+   "html": "\n    <form class=\"nueva\" method=\"get\" action=\"/buscar\">\n      <input name=\"q\" placeholder=\"Texto a buscar\" value=\"\" required>\n      <button>Buscar</button>\n    </form>\n    <ul></ul>"
+  },
+  {
+   "get": "hu04_buscar",
+   "consulta": {
+    "q": "  leche "
+   },
+   "html": "\n    <form class=\"nueva\" method=\"get\" action=\"/buscar\">\n      <input name=\"q\" placeholder=\"Texto a buscar\" value=\"leche\" required>\n      <button>Buscar</button>\n    </form>\n    <ul><li><span>Comprar leche <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Trabajo</span></span></li></ul>"
+  },
+  {
+   "get": "hu04_buscar",
+   "consulta": {
+    "q": "zzz"
+   },
+   "html": "\n    <form class=\"nueva\" method=\"get\" action=\"/buscar\">\n      <input name=\"q\" placeholder=\"Texto a buscar\" value=\"zzz\" required>\n      <button>Buscar</button>\n    </form>\n    <ul><li class='vacio'>Sin coincidencias</li></ul>"
+  },
+  {
+   "get": "hu04_buscar",
+   "consulta": {
+    "q": "GIT"
+   },
+   "html": "\n    <form class=\"nueva\" method=\"get\" action=\"/buscar\">\n      <input name=\"q\" placeholder=\"Texto a buscar\" value=\"GIT\" required>\n      <button>Buscar</button>\n    </form>\n    <ul><li class='hecha'><span>Estudiar git <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Estudio</span></span></li></ul>"
+  },
+  {
+   "get": "hu05_pendientes",
+   "consulta": {},
+   "html": "<ul><li><span>Comprar leche <span class='etiqueta baja'>baja</span><span class='etiqueta cat'>Trabajo</span></span></li><li><span>Pagar recibos <span class='etiqueta media'>media</span></span></li><li><span>Nueva &lt;b&gt; <span class='etiqueta media'>media</span><span class='etiqueta cat'>Casa</span></span></li></ul>"
+  },
+  {
+   "get": "resumen",
+   "consulta": {},
+   "html": "\n    <div class=\"stats\">\n      <div class=\"stat\"><b>4</b>Total</div>\n      <div class=\"stat\"><b>1</b>Hechas</div>\n      <div class=\"stat\"><b>3</b>Pendientes</div>\n    </div>\n    <h2>Progreso: 25%</h2>\n    <div class='barra'><div style='width:25%'></div></div>\n    <h2>Por prioridad</h2><div class='fila-barra'><span>Alta</span><div class='barra'><div style='width:0%;background:#e53e3e'></div></div><span>0</span></div><div class='fila-barra'><span>Media</span><div class='barra'><div style='width:50%;background:#dd6b20'></div></div><span>2</span></div><div class='fila-barra'><span>Baja</span><div class='barra'><div style='width:50%;background:#38a169'></div></div><span>2</span></div>\n    <h2>Por categoría</h2><div class='fila-barra'><span>Casa</span><div class='barra'><div style='width:25%;background:#718096'></div></div><span>1</span></div><div class='fila-barra'><span>Estudio</span><div class='barra'><div style='width:25%;background:#718096'></div></div><span>1</span></div><div class='fila-barra'><span>Sin categoría</span><div class='barra'><div style='width:25%;background:#718096'></div></div><span>1</span></div><div class='fila-barra'><span>Trabajo</span><div class='barra'><div style='width:25%;background:#718096'></div></div><span>1</span></div>"
+  },
+  {
+   "get": "detalle",
+   "consulta": {
+    "id": "1"
+   },
+   "html": "\n    <h2>Comprar leche <span class='etiqueta baja'>baja</span></h2>\n    <p>Estado: <b>Pendiente</b></p>\n    <form method=\"post\" action=\"/detalle\">\n      <input type=\"hidden\" name=\"id\" value=\"1\">\n      <label>Categoría</label>\n      <input name=\"categoria\" value=\"Trabajo\"\n             list=\"cats\" style=\"width:100%;box-sizing:border-box;padding:.6em\">\n      <datalist id=\"cats\"><option value='Casa'>Casa</option><option value='Estudio'>Estudio</option><option value='Trabajo'>Trabajo</option></datalist>\n      <label>Nota</label>\n      <textarea name=\"nota\" rows=\"4\">revisar</textarea>\n      <br><br><button>Guardar cambios</button>\n    </form>\n    <a class=\"volver\" href=\"/\">← Volver a las tareas</a>"
+  },
+  {
+   "get": "detalle",
+   "consulta": {
+    "id": "99"
+   },
+   "html": "<p class='vacio'>La tarea no existe.</p><a class='volver' href='/'>← Volver</a>"
+  },
+  {
+   "get": "detalle",
+   "consulta": {
+    "id": "abc"
+   },
+   "html": "<p class='vacio'>La tarea no existe.</p><a class='volver' href='/'>← Volver</a>"
+  },
+  {
+   "get_vacio": "inicio",
+   "html": "\n    <form class=\"nueva doble\" method=\"post\" action=\"/\">\n      <input type=\"hidden\" name=\"accion\" value=\"agregar\">\n      <input name=\"titulo\" placeholder=\"Nueva tarea\" required>\n      <select name=\"prioridad\"><option value='alta'>alta</option><option value='media' selected>media</option><option value='baja'>baja</option></select>\n      <input name=\"categoria\" placeholder=\"Categoría (opcional)\" list=\"cats\">\n      <datalist id=\"cats\"></datalist>\n      <button>Agregar</button>\n    </form>\n\n    <form class=\"filtros\" method=\"get\" action=\"/\">\n      <select name=\"estado\"><option value='todas' selected>todas</option><option value='pendientes'>pendientes</option><option value='hechas'>hechas</option></select>\n      <select name=\"prioridad\"><option value=''>Toda prioridad</option><option value='alta'>alta</option><option value='media'>media</option><option value='baja'>baja</option></select>\n      <select name=\"categoria\"><option value=''>Toda categoría</option></select>\n      <select name=\"orden\"><option value='id' selected>id</option><option value='prioridad'>prioridad</option><option value='titulo'>titulo</option><option value='estado'>estado</option></select>\n      <button>Filtrar</button>\n    </form>\n    <ul><li class='vacio'>No hay tareas para mostrar</li></ul>"
+  },
+  {
+   "get_vacio": "hu02_eliminar",
+   "html": "<ul><li class=vacio>No hay tareas para eliminar</li></ul>"
+  },
+  {
+   "get_vacio": "hu03_prioridad",
+   "html": "<ul><li class=vacio>No hay tareas todavía</li></ul>"
+  },
+  {
+   "get_vacio": "hu05_pendientes",
+   "html": "<ul><li class=vacio>¡No tienes tareas pendientes!</li></ul>"
+  },
+  {
+   "get_vacio": "resumen",
+   "html": "<p class='vacio'>Aún no hay tareas para resumir.</p>"
+  }
+ ]
+}

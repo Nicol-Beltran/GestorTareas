@@ -18,7 +18,6 @@ import vistas
 PUERTO = 8000
 
 
-
 def cargar_vistas():
     """Importa todos los archivos de src/vistas/ y los ordena por su ORDEN."""
     lista = [importlib.import_module(f"vistas.{m.name}")
@@ -37,15 +36,26 @@ def buscar_vista(ruta):
     return None
 
 
+def a_diccionario(texto):
+    """'a=1&b=2' -> {'a': '1', 'b': '2'} (se toma el primer valor de cada campo)."""
+    return {k: v[0] for k, v in parse_qs(texto).items()}
+
+
 class Manejador(BaseHTTPRequestHandler):
+    def vista_o_404(self, ruta):
+        """Devuelve la vista de la ruta; si no existe responde 404 y devuelve None."""
+        vista = buscar_vista(ruta)
+        if vista is None:
+            self.send_error(404, "Página no encontrada")
+        return vista
+
     def do_GET(self):
         """Muestra una página del menú."""
         url = urlparse(self.path)
-        vista = buscar_vista(url.path)
+        vista = self.vista_o_404(url.path)
         if vista is None:
-            self.send_error(404, "Página no encontrada")
             return
-        consulta = {k: v[0] for k, v in parse_qs(url.query).items()}
+        consulta = a_diccionario(url.query)
         html = base.pagina(VISTAS, vista, vista.contenido(consulta))
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -54,13 +64,11 @@ class Manejador(BaseHTTPRequestHandler):
 
     def do_POST(self):
         """Recibe un formulario, lo procesa y vuelve a la misma página."""
-        vista = buscar_vista(urlparse(self.path).path)
+        vista = self.vista_o_404(urlparse(self.path).path)
         if vista is None:
-            self.send_error(404, "Página no encontrada")
             return
         largo = int(self.headers.get("Content-Length", 0))
-        cuerpo = self.rfile.read(largo).decode("utf-8")
-        datos = {k: v[0] for k, v in parse_qs(cuerpo).items()}
+        datos = a_diccionario(self.rfile.read(largo).decode("utf-8"))
         destino = vista.accion(datos)  # una vista puede indicar a dónde volver
         self.send_response(303)
         self.send_header("Location", destino or vista.RUTA)

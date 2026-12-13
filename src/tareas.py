@@ -4,6 +4,8 @@ from pathlib import Path
 
 ARCHIVO = Path("tareas.json")
 PRIORIDADES = ["alta", "media", "baja"]
+PRIORIDAD_POR_DEFECTO = "media"
+SIN_CATEGORIA = "Sin categoría"
 
 
 def cargar():
@@ -14,7 +16,7 @@ def guardar(tareas):
     ARCHIVO.write_text(json.dumps(tareas, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def agregar(titulo, prioridad="media", categoria="", nota=""):
+def agregar(titulo, prioridad=PRIORIDAD_POR_DEFECTO, categoria="", nota=""):
     tareas = cargar()
     # Se usa el id más alto + 1 para no repetir ids después de eliminar (HU-02)
     nuevo_id = max((t["id"] for t in tareas), default=0) + 1
@@ -28,16 +30,21 @@ def listar():
     return cargar()
 
 
-def completar(id_tarea):
-    """HU-01: marca una tarea como hecha. Devuelve False si el id no existe."""
+def _actualizar(id_tarea, **campos):
+    """Asigna los campos a la tarea con ese id y guarda. False si el id no existe."""
     tareas = cargar()
     encontrada = False
     for t in tareas:
         if t["id"] == id_tarea:
-            t["hecha"] = True
+            t.update(campos)
             encontrada = True
     guardar(tareas)
     return encontrada
+
+
+def completar(id_tarea):
+    """HU-01: marca una tarea como hecha. Devuelve False si el id no existe."""
+    return _actualizar(id_tarea, hecha=True)
 
 
 def eliminar(id_tarea):
@@ -52,19 +59,17 @@ def cambiar_prioridad(id_tarea, prioridad):
     """HU-03: guarda la prioridad (alta/media/baja) de una tarea."""
     if prioridad not in PRIORIDADES:
         return False
-    tareas = cargar()
-    encontrada = False
-    for t in tareas:
-        if t["id"] == id_tarea:
-            t["prioridad"] = prioridad
-            encontrada = True
-    guardar(tareas)
-    return encontrada
+    return _actualizar(id_tarea, prioridad=prioridad)
+
+
+def normalizar_prioridad(prioridad):
+    """Devuelve la prioridad si es válida; si no, la prioridad por defecto."""
+    return prioridad if prioridad in PRIORIDADES else PRIORIDAD_POR_DEFECTO
 
 
 def prioridad_de(tarea):
     """Las tareas viejas no tienen prioridad: se consideran 'media'."""
-    return tarea.get("prioridad", "media")
+    return tarea.get("prioridad", PRIORIDAD_POR_DEFECTO)
 
 
 def buscar(texto):
@@ -73,9 +78,17 @@ def buscar(texto):
     return [t for t in cargar() if texto in t["titulo"].lower()]
 
 
+def esta_pendiente(tarea):
+    return not tarea["hecha"]
+
+
+def esta_hecha(tarea):
+    return tarea["hecha"]
+
+
 def pendientes():
     """HU-05: solo las tareas que aún no están hechas."""
-    return [t for t in cargar() if not t["hecha"]]
+    return [t for t in cargar() if esta_pendiente(t)]
 
 
 # ---------- Categorías, notas, filtros y resumen ----------
@@ -99,20 +112,26 @@ def obtener(id_tarea):
 
 def actualizar_detalle(id_tarea, categoria, nota):
     """Guarda la categoría y la nota de una tarea."""
-    tareas = cargar()
-    encontrada = False
-    for t in tareas:
-        if t["id"] == id_tarea:
-            t["categoria"] = categoria.strip()
-            t["nota"] = nota.strip()
-            encontrada = True
-    guardar(tareas)
-    return encontrada
+    return _actualizar(id_tarea, categoria=categoria.strip(), nota=nota.strip())
 
 
 def categorias():
     """Lista ordenada de las categorías que ya se usan."""
     return sorted({categoria_de(t) for t in cargar() if categoria_de(t)})
+
+
+# Estados y órdenes válidos de filtrar(); el orden de las claves es el de los menús.
+ESTADOS = {
+    "todas": None,
+    "pendientes": esta_pendiente,
+    "hechas": esta_hecha,
+}
+ORDENES = {
+    "id": lambda t: t["id"],
+    "prioridad": lambda t: PRIORIDADES.index(prioridad_de(t)),
+    "titulo": lambda t: t["titulo"].lower(),
+    "estado": esta_hecha,  # False < True: pendientes primero
+}
 
 
 def filtrar(estado="todas", prioridad="", categoria="", orden="id"):
@@ -124,23 +143,14 @@ def filtrar(estado="todas", prioridad="", categoria="", orden="id"):
     orden:     id | prioridad | titulo | estado
     """
     lista = cargar()
-    if estado == "pendientes":
-        lista = [t for t in lista if not t["hecha"]]
-    elif estado == "hechas":
-        lista = [t for t in lista if t["hecha"]]
+    condicion = ESTADOS.get(estado)  # "todas" o un estado desconocido: sin filtro
+    if condicion:
+        lista = [t for t in lista if condicion(t)]
     if prioridad:
         lista = [t for t in lista if prioridad_de(t) == prioridad]
     if categoria:
         lista = [t for t in lista if categoria_de(t) == categoria]
-
-    if orden == "prioridad":
-        lista.sort(key=lambda t: PRIORIDADES.index(prioridad_de(t)))
-    elif orden == "titulo":
-        lista.sort(key=lambda t: t["titulo"].lower())
-    elif orden == "estado":
-        lista.sort(key=lambda t: t["hecha"])  # pendientes primero
-    else:
-        lista.sort(key=lambda t: t["id"])
+    lista.sort(key=ORDENES.get(orden, ORDENES["id"]))
     return lista
 
 
@@ -153,7 +163,7 @@ def resumen():
     por_categoria = {}
     for t in lista:
         por_prioridad[prioridad_de(t)] += 1
-        nombre = categoria_de(t) or "Sin categoría"
+        nombre = categoria_de(t) or SIN_CATEGORIA
         por_categoria[nombre] = por_categoria.get(nombre, 0) + 1
     return {
         "total": total,
